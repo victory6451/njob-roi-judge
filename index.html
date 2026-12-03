@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>공모전·부업 시급 판독기 | N-JOB ROI Judge</title>
+<meta name="description" content="상금과 확률, 소요 시간을 넣으면 2026 최저시급(10,030원)과 비교해 실제 기대 시급과 등급(S/A/B/C/PASS)을 10초 만에 판정합니다. 로그인 없이 무료.">
+<meta property="og:title" content="공모전·부업 시급 판독기 (N-Job ROI Judge)">
+<meta property="og:description" content="이 공모전, 진짜 돈이 될까? 상금·확률·시간을 넣으면 기대 시급과 S/A/B/C/PASS 등급으로 직설 판정.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F8FC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D6BFF'/%3E%3Cpath d='M18 44V20h6l10 14V20h6v24h-6L24 30v14z' fill='white'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#F4F7FC; --bg2:#EAF2FB;
+    --ink:#0B1B33; --ink2:#31435E; --muted:#68789A; --line:#E1E9F4;
+    --blue:#1D6BFF; --blue-d:#0E4FD1; --mint:#0FBF9E; --mint-d:#0A9B80;
+    --card:#FFFFFF; --shadow:0 12px 32px rgba(16,42,84,.07), 0 2px 6px rgba(16,42,84,.04);
+    --radius:22px;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",Segoe UI,Roboto,sans-serif;
+    background:
+      radial-gradient(900px 500px at 8% -10%, #DCEBFF 0%, rgba(220,235,255,0) 60%),
+      radial-gradient(800px 500px at 100% 0%, #D8F8EF 0%, rgba(216,248,239,0) 55%),
+      var(--bg);
+    color:var(--ink); -webkit-font-smoothing:antialiased; line-height:1.5;
+    min-height:100vh;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:radial-gradient(rgba(29,107,255,.09) 1px, transparent 1px);
+    background-size:26px 26px;
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,.55), transparent 62%);
+    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.55), transparent 62%);
+  }
+  .wrap{position:relative; z-index:1; max-width:1160px; margin:0 auto; padding:20px 20px 96px}
+  @media(max-width:640px){ .wrap{padding:14px 14px 104px} }
+
+  /* top bar */
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 2px 22px}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit}
+  .logo{
+    width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+    background:linear-gradient(145deg,var(--blue),#12C2A0); box-shadow:0 6px 16px rgba(29,107,255,.28);
+  }
+  .logo svg{width:22px; height:22px}
+  .brand b{font-size:15px; letter-spacing:-.02em; display:block; line-height:1.15}
+  .brand span{font-size:11.5px; color:var(--muted); letter-spacing:.02em}
+  .lang{display:inline-flex; background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px; box-shadow:0 2px 8px rgba(16,42,84,.05)}
+  .lang button{
+    border:0; background:transparent; font:inherit; font-size:12.5px; font-weight:700; color:var(--muted);
+    padding:6px 13px; border-radius:999px; cursor:pointer; letter-spacing:.03em; transition:.18s;
+  }
+  .lang button.active{background:var(--ink); color:#fff}
+  .lang button:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+
+  /* hero */
+  .hero{padding:10px 2px 26px}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--blue-d);
+    background:rgba(29,107,255,.09); border:1px solid rgba(29,107,255,.16); padding:6px 12px; border-radius:999px; margin:0 0 14px;
+  }
+  .eyebrow i{width:6px; height:6px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 4px rgba(15,191,158,.18); display:block}
+  h1{font-size:clamp(28px,4.6vw,46px); line-height:1.16; letter-spacing:-.035em; margin:0 0 12px; font-weight:800; max-width:16em}
+  h1 em{font-style:normal; background:linear-gradient(100deg,var(--blue),var(--mint)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero p{margin:0; color:var(--ink2); font-size:clamp(14px,1.6vw,16.5px); max-width:36em; letter-spacing:-.01em; word-break:keep-all}
+  .hero p b{color:var(--ink); font-weight:700}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+  .tag{font-size:12px; color:var(--ink2); background:#fff; border:1px solid var(--line); padding:6px 11px; border-radius:999px; box-shadow:0 2px 6px rgba(16,42,84,.04)}
+
+  /* layout */
+  .layout{display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:20px; align-items:start}
+  @media(max-width:960px){ .layout{grid-template-columns:minmax(0,1fr)} }
+  .panel{min-width:0; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px}
+  @media(max-width:640px){ .panel{padding:18px; border-radius:19px} }
+
+  .panel h2{margin:0 0 4px; font-size:15.5px; letter-spacing:-.02em; display:flex; align-items:center; gap:8px}
+  .panel h2 .num{
+    width:21px;height:21px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;
+    background:rgba(29,107,255,.1); color:var(--blue-d)
+  }
+  .panel .hint{margin:0 0 16px; font-size:12.5px; color:var(--muted)}
+
+  /* presets */
+  .presets{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-bottom:20px}
+  @media(max-width:359px){ .presets{grid-template-columns:minmax(0,1fr)} }
+  .preset{
+    position:relative; text-align:left; font:inherit; cursor:pointer; padding:12px 13px 13px;
+    border:1.5px solid var(--line); background:#FBFCFE; border-radius:14px; transition:transform .16s, border-color .16s, box-shadow .16s, background .16s;
+    display:flex; flex-direction:column; gap:3px; color:var(--ink);
+  }
+  .preset:hover{transform:translateY(-2px); border-color:#C9DAF2; box-shadow:0 8px 18px rgba(16,42,84,.07)}
+  .preset .p-emoji{font-size:16px; line-height:1}
+  .preset .p-name{font-size:13px; font-weight:700; letter-spacing:-.015em; line-height:1.3}
+  .preset .p-meta{font-size:11.5px; color:var(--muted); letter-spacing:-.01em}
+  .preset[aria-pressed="true"]{border-color:var(--blue); background:linear-gradient(180deg,#F3F8FF,#EDF5FF); box-shadow:0 8px 20px rgba(29,107,255,.13)}
+  .preset[aria-pressed="true"]::after{
+    content:""; position:absolute; top:10px; right:10px; width:8px; height:8px; border-radius:50%;
+    background:var(--blue); box-shadow:0 0 0 3px rgba(29,107,255,.16)
+  }
+  .preset:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+
+  /* fields */
+  .field{margin-bottom:18px; min-width:0}
+  .field:last-child{margin-bottom:2px}
+  .field > label, .field > .flabel{display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12.5px; font-weight:700; color:var(--ink2); margin-bottom:8px; letter-spacing:-.01em}
+  .flabel small{font-weight:500; color:var(--muted); font-size:11.5px}
+
+  .money{display:flex; align-items:stretch; min-width:0; border:1.5px solid var(--line); border-radius:13px; background:#FBFCFE; overflow:hidden; transition:border-color .16s, box-shadow .16s}
+  .money:focus-within{border-color:var(--blue); box-shadow:0 0 0 4px rgba(29,107,255,.1); background:#fff}
+  .money input{width:100%; flex:1 1 0; min-width:0; border:0; background:transparent; font:inherit; font-size:19px; font-weight:750;
+    padding:12px 14px; color:var(--ink); letter-spacing:-.02em; outline:none; text-align:right; font-variant-numeric:tabular-nums;
+  }
+  .money input::-webkit-outer-spin-button,.money input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+  .money input[type=number]{-moz-appearance:textfield; appearance:textfield}
+  .seg{display:flex; align-items:center; gap:2px; padding:4px; background:#EEF3FA; margin:5px; border-radius:9px; flex:0 0 auto}
+  .seg button{border:0; background:transparent; font:inherit; font-size:12px; font-weight:700; color:var(--muted); padding:6px 9px; border-radius:7px; cursor:pointer; white-space:nowrap; transition:.15s}
+  .seg button.active{background:#fff; color:var(--ink); box-shadow:0 1px 4px rgba(16,42,84,.12)}
+  .seg button:focus-visible{outline:2px solid var(--blue); outline-offset:1px}
+
+  .timeRow{display:flex; align-items:center; gap:10px}
+  .timeBox{flex:1 1 0; min-width:0; display:flex; align-items:center; border:1.5px solid var(--line); border-radius:13px; background:#FBFCFE; padding:0 12px 0 4px; transition:.16s}
+  .timeBox:focus-within{border-color:var(--blue); box-shadow:0 0 0 4px rgba(29,107,255,.1); background:#fff}
+  .timeBox input{width:100%; min-width:0; flex:1 1 0; border:0; background:transparent; font:inherit; font-size:17px; font-weight:750; padding:11px 4px 11px 12px; text-align:right; color:var(--ink); outline:none; font-variant-numeric:tabular-nums}
+  .timeBox input::-webkit-outer-spin-button,.timeBox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .timeBox input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .timeBox span{flex:0 0 auto; white-space:nowrap; font-size:12.5px; color:var(--muted); font-weight:600; padding-left:6px}
+  .timePlus{align-self:center; color:var(--muted); font-size:13px}
+
+  .probWrap{display:flex; align-items:center; gap:14px; min-width:0}
+  input[type=range]{
+    -webkit-appearance:none; appearance:none; flex:1 1 0; min-width:0; height:6px; border-radius:999px; outline:none; margin:0;
+    background:linear-gradient(90deg,var(--blue) 0%,var(--blue) var(--pct,5%),#E4EBF5 var(--pct,5%),#E4EBF5 100%);
+  }
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:22px; height:22px; border-radius:50%; background:#fff; border:2.5px solid var(--blue); box-shadow:0 2px 8px rgba(29,107,255,.35); cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:2.5px solid var(--blue);cursor:pointer}
+  input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(29,107,255,.15)}
+  .probNum{display:flex; align-items:center; border:1.5px solid var(--line); background:#FBFCFE; border-radius:11px; padding:2px 10px 2px 2px}
+  .probNum:focus-within{border-color:var(--blue); background:#fff}
+  .probNum input{width:52px; border:0; background:transparent; font:inherit; font-size:16px; font-weight:750; text-align:right; padding:8px 2px; color:var(--ink); outline:none; font-variant-numeric:tabular-nums}
+  .probNum input::-webkit-outer-spin-button,.probNum input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .probNum span{font-size:12.5px; color:var(--muted); font-weight:600; padding-left:3px}
+
+  .toggleRow{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 12px; border:1.5px solid var(--line); border-radius:13px; background:#FBFCFE; transition:.16s}
+  .toggleRow.on{border-color:#BFD6F5; background:#F5FAFF}
+  .toggleRow .tl{font-size:13px; font-weight:650; color:var(--ink)}
+  .toggleRow .ts{display:block; font-size:11.5px; color:var(--muted); font-weight:500; margin-top:1px; letter-spacing:-.01em}
+  .switch{position:relative; flex:0 0 auto; width:46px; height:27px; border-radius:999px; background:#D8E1EE; border:0; cursor:pointer; transition:background .18s; padding:0}
+  .switch::after{content:""; position:absolute; top:3px; left:3px; width:21px; height:21px; border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(16,42,84,.28); transition:transform .18s}
+  .switch[aria-checked="true"]{background:linear-gradient(135deg,var(--blue),var(--mint))}
+  .switch[aria-checked="true"]::after{transform:translateX(19px)}
+  .switch:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+
+  .feeBox{margin-top:8px; display:none; align-items:center; gap:8px}
+  .feeBox.show{display:flex}
+  .feeBox .money{flex:1}
+  .feeBox .money input{font-size:15px; padding:9px 12px}
+
+  /* result */
+  .result{position:sticky; top:18px; overflow:hidden}
+  @media(max-width:960px){ .result{position:static} }
+  .result::before{
+    content:""; position:absolute; top:0; right:0; width:210px; height:210px; border-radius:50%;
+    background:radial-gradient(circle at 72% 28%, rgba(29,107,255,.13), rgba(29,107,255,0) 68%); pointer-events:none;
+  }
+  .verdictTop{display:flex; align-items:center; gap:14px; margin-bottom:16px}
+  .badge{
+    position:relative; width:78px; height:78px; flex:0 0 auto; border-radius:26px; display:grid; place-items:center;
+    background:conic-gradient(from 200deg, var(--g1), var(--g2), var(--g1)); color:#fff; box-shadow:0 10px 22px rgba(16,42,84,.16);
+    transition:background .25s;
+  }
+  .badge::before{content:""; position:absolute; inset:3px; border-radius:23px; background:linear-gradient(150deg, var(--g1), var(--g2))}
+  .badge.grade-S{--g1:#1D6BFF;--g2:#0FBF9E}
+  .badge.grade-A{--g1:#0FA981;--g2:#3FD9B8}
+  .badge.grade-B{--g1:#2F8BF0;--g2:#6FC3FF}
+  .badge.grade-C{--g1:#E08A12;--g2:#FFC15C}
+  .badge.grade-PASS{--g1:#6E7C93;--g2:#A7B4C7}
+  .badge b{position:relative; font-size:27px; font-weight:850; letter-spacing:-.04em}
+  .badge.grade-PASS b{font-size:15px; letter-spacing:0}
+  .verdictMeta{min-width:0}
+  .verdictMeta .vlabel{font-size:11px; font-weight:800; letter-spacing:.12em; color:var(--muted); text-transform:uppercase; margin:0 0 3px}
+  .verdictMeta .vtitle{font-size:17px; font-weight:800; letter-spacing:-.025em; margin:0; line-height:1.25}
+  .verdictMeta .vsub{font-size:12px; color:var(--muted); margin:3px 0 0; letter-spacing:-.01em}
+
+  .hourlyBox{
+    background:linear-gradient(160deg,#F7FBFF,#F2F7FF); border:1px solid #E3EDFA; border-radius:17px; padding:16px 16px 14px; margin-bottom:12px;
+  }
+  .hourlyLabel{font-size:11.5px; font-weight:750; color:var(--muted); letter-spacing:-.01em; margin:0 0 2px}
+  .hourlyValue{display:flex; align-items:baseline; gap:4px; flex-wrap:wrap}
+  .hourlyValue strong{font-size:clamp(30px,5.2vw,40px); font-weight:850; letter-spacing:-.045em; line-height:1.1; font-variant-numeric:tabular-nums; transition:color .2s}
+  .hourlyValue .unit{font-size:13px; font-weight:700; color:var(--muted); letter-spacing:-.01em}
+  .vsMin{display:flex; align-items:center; gap:6px; margin-top:4px; font-size:12.5px; color:var(--ink2); font-weight:650}
+  .vsMin .pill{background:#fff; border:1px solid #DCE8F7; border-radius:999px; padding:2px 9px; font-size:12px; font-weight:800; color:var(--blue-d); font-variant-numeric:tabular-nums}
+  .bar{position:relative; height:8px; border-radius:999px; background:#E1EAF6; margin:12px 0 6px; overflow:hidden}
+  .barFill{position:absolute; inset:0 auto 0 0; width:0%; border-radius:999px; background:linear-gradient(90deg,var(--blue),var(--mint)); transition:width .45s cubic-bezier(.22,1,.36,1)}
+  .barMark{position:absolute; top:-3px; bottom:-3px; left:12.5%; width:2px; background:#94A7C2; opacity:.75}
+  .barScale{position:relative; display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); letter-spacing:0}
+  .barScale .hide-xs{display:none}
+  .barScale span:last-child{margin-left:auto}
+  @media(min-width:520px){ .barScale .hide-xs{display:inline} }
+  .barScale span:nth-child(2){position:absolute; left:12.5%; transform:translateX(-50%)}
+
+  .stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:14px 0 14px}
+  .stat{background:#FBFCFE; border:1px solid var(--line); border-radius:12px; padding:10px 9px; text-align:center}
+  .stat b{display:block; font-size:14.5px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .stat span{display:block; font-size:10.5px; color:var(--muted); margin-top:2px; letter-spacing:-.01em}
+  .simTitle{display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:750; color:var(--ink2); margin:0 0 8px; letter-spacing:-.01em}
+  .simTitle::after{content:""; flex:1; height:1px; background:var(--line)}
+
+  .calc{
+    margin:0 0 10px; font-size:11.5px; color:var(--muted); background:#F7FAFE; border:1px dashed #DCE8F7; border-radius:10px;
+    padding:8px 11px; letter-spacing:-.01em; font-variant-numeric:tabular-nums; line-height:1.5;
+  }
+  .calc b{color:var(--ink2); font-weight:750}
+  .calc .k{display:block; font-size:10px; font-weight:800; color:#8496B4; letter-spacing:.06em; text-transform:uppercase; margin-bottom:2px}
+
+  .comment{
+    position:relative; background:linear-gradient(150deg,#FFFDF7,#FFF9EE); border:1px solid #F5E7C8; border-radius:14px;
+    padding:13px 14px 13px 38px; font-size:13.5px; line-height:1.52; color:#4A3B1E; letter-spacing:-.015em; font-weight:600;
+    margin:0 0 10px; word-break:keep-all;
+  }
+  .comment::before{content:"“"; position:absolute; left:13px; top:6px; font-size:30px; color:#E2C888; font-family:Georgia,serif; line-height:1}
+  .notes{margin:0 0 14px; padding:0; list-style:none; display:flex; flex-direction:column; gap:4px}
+  .notes li{font-size:11px; color:var(--muted); display:flex; gap:6px; letter-spacing:-.01em; line-height:1.45; word-break:keep-all}
+  .notes li::before{content:""; flex:0 0 auto; width:4px; height:4px; border-radius:50%; background:#B9C8DC; margin-top:6px}
+
+  .actions{display:flex; gap:8px}
+  .btn{
+    flex:1; font:inherit; font-size:13px; font-weight:750; border-radius:12px; padding:12px 14px; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:7px; transition:transform .15s, box-shadow .15s, background .15s;
+    border:1.5px solid var(--line); background:#fff; color:var(--ink);
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn.primary{background:linear-gradient(135deg,var(--blue),#1E86F5); border-color:transparent; color:#fff; box-shadow:0 6px 16px rgba(29,107,255,.24)}
+  .btn.primary:hover{box-shadow:0 10px 22px rgba(29,107,255,.3)}
+  .btn svg{width:15px; height:15px}
+  .btn:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+  .btn.copied{background:linear-gradient(135deg,var(--mint-d),var(--mint)); border-color:transparent; color:#fff}
+
+  .legend{display:flex; flex-wrap:wrap; gap:5px; margin-top:12px; padding-top:12px; border-top:1px dashed var(--line)}
+  .legend span{font-size:10.5px; color:var(--muted); background:#F7FAFE; border:1px solid var(--line); border-radius:6px; padding:3px 6px; font-weight:600}
+  .legend b{color:var(--ink2)}
+  .legend i{font-style:normal}
+
+  .assumptions{margin-top:20px; background:rgba(255,255,255,.7); border:1px solid var(--line); border-radius:16px; padding:15px 18px}
+  .assumptions h3{margin:0 0 7px; font-size:12px; letter-spacing:-.01em; color:var(--ink2)}
+  .assumptions ul{margin:0; padding-left:16px; display:grid; gap:4px}
+  .assumptions li{font-size:11.5px; color:var(--muted); line-height:1.5; letter-spacing:-.01em; word-break:keep-all}
+  footer{max-width:1160px; margin:0 auto; padding:26px 20px 40px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:11px; color:#8292ac}
+
+  /* mobile mini bar */
+  .miniBar{
+    display:none; position:fixed; left:10px; right:10px; bottom:10px; z-index:20; min-width:0;
+    background:rgba(11,27,51,.94); color:#fff; border-radius:16px; padding:10px 14px; align-items:center; gap:10px;
+    box-shadow:0 12px 30px rgba(11,27,51,.3); backdrop-filter:blur(10px); cursor:pointer; border:0; font:inherit; text-align:left;
+    transform:translateY(140%); transition:transform .3s cubic-bezier(.22,1,.36,1);
+  }
+  .miniBar.show{transform:translateY(0)}
+  .miniBar .mg{font-size:15px; font-weight:850; width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:var(--g1,#1D6BFF); flex:0 0 auto}
+  .miniBar .mt{flex:1; min-width:0; display:block}
+  .miniBar .mt b{display:block; font-size:14.5px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .miniBar .mt span{display:block; font-size:10.5px; opacity:.68; margin-top:1px}
+  .miniBar .go{font-size:11px; font-weight:700; opacity:.8; display:flex; align-items:center; gap:3px}
+  @media(max-width:960px){ .miniBar{display:flex} }
+
+  @media(prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms !important; animation-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5h3.4L14 14.2V5h3.4v14h-3.3L7.4 9.7V19H4Z" fill="#fff"/></svg>
+      </div>
+      <div>
+        <b>N-JOB ROI</b>
+        <span data-i18n="brandTag">공모전·부업 시급 판독기</span>
+      </div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang-btn="ko" class="active" aria-pressed="true">KO</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow"><i aria-hidden="true"></i><span data-i18n="eyebrow">10초 판독 · 로그인 없이 무료</span></p>
+    <h1><span data-i18n="heroTitle1">이 공모전, 진짜</span> <em data-i18n="heroEm">돈이 될까?</em></h1>
+    <p data-i18n="heroSub">상금과 확률, 쏟을 시간을 넣으면 <b>2026 최저시급 10,030원</b>과 비교해 실제 기대 시급과 등급을 바로 판정합니다. 상품권·오프라인 발표까지 계산에 넣습니다.</p>
+    <div class="tags">
+      <span class="tag" data-i18n="tag1">최저시급 10,030원 기준</span>
+      <span class="tag" data-i18n="tag2">상품권은 현금가 70%</span>
+      <span class="tag" data-i18n="tag3">10건 도전 시뮬레이션</span>
+    </div>
+  </section>
+
+  <div class="layout">
+
+    <!-- INPUT -->
+    <section class="panel" aria-labelledby="formTitle">
+      <h2 id="formTitle"><span class="num">1</span><span data-i18n="formTitle">조건 입력</span></h2>
+      <p class="hint" data-i18n="formHint">프리셋을 누르면 바로 결과가 나옵니다. 숫자는 직접 고쳐도 됩니다.</p>
+
+      <div class="presets" id="presets" role="group" aria-label="Presets"></div>
+
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="prize" data-i18n="prizeLabel">상금 / 수익</label>
+          <div class="money">
+            <input id="prize" type="text" inputmode="decimal" autocomplete="off" value="50" aria-describedby="prizeUnitHelp">
+            <div class="seg" role="group" aria-label="Unit">
+              <button type="button" data-unit="man" class="active" aria-pressed="true" data-i18n="man">만 원</button>
+              <button type="button" data-unit="won" aria-pressed="false" data-i18n="won">원</button>
+            </div>
+          </div>
+          <span id="prizeUnitHelp" class="sr-only" hidden></span>
+        </div>
+
+        <div class="field">
+          <span class="flabel" data-i18n="timeLabel">예상 소요 시간</span>
+          <div class="timeRow">
+            <div class="timeBox">
+              <input id="hours" type="number" inputmode="numeric" min="0" max="999" step="1" value="0" aria-label="Hours">
+              <span data-i18n="hourUnit">시간</span>
+            </div>
+            <div class="timeBox">
+              <input id="minutes" type="number" inputmode="numeric" min="0" max="59" step="5" value="20" aria-label="Minutes">
+              <span data-i18n="minUnit">분</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="flabel"><span data-i18n="probLabel">선정·수상 확률</span><small data-i18n="probHint">솔직한 체감 확률</small></span>
+          <div class="probWrap">
+            <input id="probRange" type="range" min="0" max="100" step="1" value="5" aria-label="Chance percent">
+            <div class="probNum">
+              <input id="prob" type="number" inputmode="numeric" min="0" max="100" step="1" value="5" aria-label="Chance percent">
+              <span>%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="flabel" data-i18n="rewardLabel">보상 형태</span>
+          <div class="seg" style="margin:0; padding:4px" role="group" aria-label="Reward type">
+            <button type="button" data-reward="cash" class="active" aria-pressed="true" data-i18n="cash">현금</button>
+            <button type="button" data-reward="gift" aria-pressed="false" data-i18n="gift">상품권·포인트</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="toggleRow" id="offlineRow">
+            <div>
+              <span class="tl" data-i18n="offlineLabel">오프라인 발표·방문</span>
+              <span class="ts" data-i18n="offlineHint">이동·준비 3시간을 자동으로 더합니다</span>
+            </div>
+            <button type="button" class="switch" id="offlineSwitch" role="switch" aria-checked="false" aria-labelledby="offlineRow"></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="toggleRow" id="feeRow">
+            <div>
+              <span class="tl" data-i18n="feeLabel">참가비</span>
+              <span class="ts" data-i18n="feeHint">있으면 1건당 비용으로 뺍니다</span>
+            </div>
+            <button type="button" class="switch" id="feeSwitch" role="switch" aria-checked="false" aria-labelledby="feeRow"></button>
+          </div>
+          <div class="feeBox" id="feeBox">
+            <div class="money" style="margin-top:2px">
+              <input id="fee" type="text" inputmode="numeric" autocomplete="off" value="20,000">
+              <div class="seg" style="pointer-events:none; opacity:.85"><button type="button" class="active" tabindex="-1" data-i18n="won">원</button></div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- RESULT -->
+    <aside class="panel result" id="result" aria-labelledby="resultTitle">
+      <h2 id="resultTitle" style="margin-bottom:14px"><span class="num">2</span><span data-i18n="resultTitle">판정 결과</span></h2>
+
+      <div class="verdictTop">
+        <div class="badge grade-S" id="badge" aria-hidden="true"><b id="gradeLetter">A</b></div>
+        <div class="verdictMeta">
+          <p class="vlabel" data-i18n="verdictLabel">VERDICT</p>
+          <p class="vtitle" id="gradeTitle">해볼 만합니다</p>
+          <p class="vsub" id="gradeSub">최저시급보다 확실히 낫습니다</p>
+        </div>
+      </div>
+
+      <div class="hourlyBox">
+        <p class="hourlyLabel" data-i18n="hourlyLabel">실제 기대 시급</p>
+        <div class="hourlyValue">
+          <strong id="hourlyValue">75,000</strong>
+          <span class="unit" data-i18n="perHour">원 / 시간</span>
+        </div>
+        <div class="vsMin">
+          <span data-i18n="vsMin">최저시급 대비</span>
+          <span class="pill" id="ratioPill">7.5배</span>
+        </div>
+        <div class="bar" role="img" aria-labelledby="barDesc">
+          <span class="barFill" id="barFill"></span>
+          <span class="barMark" aria-hidden="true"></span>
+        </div>
+        <div class="barScale"><span class="hide-xs">0</span><span id="bar1x">1배 (10,030원)</span><span id="bar8x">8배</span></div>
+        <span id="barDesc" hidden></span>
+      </div>
+
+      <p class="simTitle" data-i18n="simTitle">이 조건으로 10건 도전하면</p>
+      <div class="stats">
+        <div class="stat"><b id="simRevenue">250,000원</b><span data-i18n="simRevenue">기대 수익</span></div>
+        <div class="stat"><b id="simTime">3시간 20분</b><span data-i18n="simTime">투입 시간</span></div>
+        <div class="stat"><b id="simWins">0.5건</b><span data-i18n="simWins">기대 수상</span></div>
+      </div>
+
+      <p class="calc" id="calcLine"></p>
+
+      <p class="comment" id="comment" aria-live="polite">지금 바로 접수하세요.</p>
+      <ul class="notes" id="notes"></ul>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="copyBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5.5A1.5 1.5 0 0 1 6.5 4H15"/></svg>
+          <span id="copyLabel" data-i18n="copy">결과 복사</span>
+        </button>
+      </div>
+
+      <div class="legend">
+        <span><b>S</b> <i id="lgS">8배+</i></span><span><b>A</b> <i id="lgA">4배+</i></span><span><b>B</b> <i id="lgB">2배+</i></span><span><b>C</b> <i id="lgC">1배+</i></span><span><b>PASS</b> <i id="lgP">1배 미만</i></span>
+      </div>
+    </aside>
+  </div>
+
+  <section class="assumptions">
+    <h3 data-i18n="assumTitle">계산 가정 (숨기지 않고 다 보여드립니다)</h3>
+    <ul>
+      <li data-i18n="assum1">기대 수익 = 상금 × 수상 확률 − 참가비. 상품권·포인트는 현금가 70%로 환산합니다.</li>
+      <li data-i18n="assum2">기대 시급 = 기대 수익 ÷ 소요 시간. 오프라인 발표·방문은 이동·준비 3시간을 더합니다.</li>
+      <li data-i18n="assum3">2026년 최저시급 10,030원(월 209시간 기준)과 비교합니다. 세금·작업비(재료비·프로그램 구독)는 넣지 않았습니다.</li>
+      <li data-i18n="assum4">확률은 정답이 아니라 본인이 느끼는 체감값입니다. 1%만 바꿔도 등급이 두 단계씩 바뀌니, 낙관은 금물입니다.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span data-i18n="footerLeft">선봄 AI 박람회 2026 출품작 · 서버 없이 브라우저에서만 계산합니다</span>
+    <span data-i18n="footerRight">입력값은 어디에도 저장·전송되지 않습니다</span>
+  </footer>
+</div>
+
+<button type="button" class="miniBar" id="miniBar" aria-label="결과 보기">
+  <span class="mg" id="miniGrade">A</span>
+  <span class="mt"><b id="miniHourly">75,000원/시간</b><span id="miniSub">최저시급의 7.5배</span></span>
+  <span class="go"><span data-i18n="viewResult">결과</span> ↓</span>
+</button>
+
+<script>
+(function(){
+  "use strict";
+
+  var MIN_WAGE = 10030;
+  var OFFLINE_HOURS = 3;
+  var GIFT_FACTOR = 0.7;
+  var STORE_LANG = "njr.lang";
+
+  var I18N = {
+    ko: {
+      brandTag:"공모전·부업 시급 판독기",
+      eyebrow:"10초 판독 · 로그인 없이 무료",
+      heroTitle1:"이 공모전, 진짜",
+      heroEm:"돈이 될까?",
+      heroSub:"상금과 확률, 쏟을 시간을 넣으면 <b>2026 최저시급 10,030원</b>과 비교해 실제 기대 시급과 등급을 바로 판정합니다. 상품권·오프라인 발표까지 계산에 넣습니다.",
+      tag1:"최저시급 10,030원 기준", tag2:"상품권은 현금가 70%", tag3:"10건 도전 시뮬레이션",
+      formTitle:"조건 입력", formHint:"프리셋을 누르면 바로 결과가 나옵니다. 숫자는 직접 고쳐도 됩니다.",
+      presetLabel:"원클릭 프리셋",
+      prizeLabel:"상금 / 수익",
+      timeLabel:"예상 소요 시간", hourUnit:"시간", minUnit:"분",
+      probLabel:"선정·수상 확률", probHint:"솔직한 체감 확률",
+      rewardLabel:"보상 형태", cash:"현금", gift:"상품권·포인트",
+      offlineLabel:"오프라인 발표·방문", offlineHint:"이동·준비 3시간을 자동으로 더합니다",
+      feeLabel:"참가비", feeHint:"있으면 1건당 비용으로 뺍니다",
+      resultTitle:"판정 결과", verdictLabel:"VERDICT",
+      hourlyLabel:"실제 기대 시급", perHour:"/ 시간", vsMin:"최저시급 대비",
+      bar1x:"1배 (10,030원)", bar8x:"8배",
+      legendS:"8배 이상", legendA:"4배 이상", legendB:"2배 이상", legendC:"1배 이상", legendP:"1배 미만",
+      simTitle:"이 조건으로 10건 도전하면", simRevenue:"기대 수익", simTime:"투입 시간", simWins:"기대 수상",
+      calcLabel:"1건 기대 수익 계산",
+      copy:"결과 복사", copied:"복사했어요!",
+      assumTitle:"계산 가정 (숨기지 않고 다 보여드립니다)",
+      assum1:"기대 수익 = 상금 × 수상 확률 − 참가비. 상품권·포인트는 현금가 70%로 환산합니다.",
+      assum2:"기대 시급 = 기대 수익 ÷ 소요 시간. 오프라인 발표·방문은 이동·준비 3시간을 더합니다.",
+      assum3:"2026년 최저시급 10,030원(월 209시간 기준)과 비교합니다. 세금·작업비(재료비·프로그램 구독)는 넣지 않았습니다.",
+      assum4:"확률은 정답이 아니라 본인이 느끼는 체감값입니다. 1%만 바꿔도 등급이 두 단계씩 바뀌니, 낙관은 금물입니다.",
+      footerLeft:"선봄 AI 박람회 2026 출품작 · 서버 없이 브라우저에서만 계산합니다",
+      footerRight:"입력값은 어디에도 저장·전송되지 않습니다",
+      viewResult:"결과",
+      grades:{
+        S:{title:"지금 바로 접수", sub:"최저시급의 8배 이상, 이건 무조건 해야 합니다"},
+        A:{title:"해볼 만합니다", sub:"최저시급보다 확실히 낫습니다"},
+        B:{title:"알바보다 조금 나음", sub:"확률이 낮으면 10건 중 1건도 못 붙습니다"},
+        C:{title:"최저시급 턱걸이", sub:"시간이 남아돌 때만 하세요"},
+        PASS:{title:"패스하세요", sub:"지금 조건으로는 무료 봉사입니다"}
+      },
+      presets:[
+        {id:"p1", emoji:"✍️", name:"슬로건·네이밍", meta:"50만 원 · 20분", prize:50, h:0, m:20, prob:5, reward:"cash", offline:false, fee:false},
+        {id:"p2", emoji:"🎨", name:"AI 웹툰·포스터", meta:"200만 원 · 3시간", prize:200, h:3, m:0, prob:2, reward:"cash", offline:false, fee:false},
+        {id:"p3", emoji:"🛍️", name:"체험단·리뷰", meta:"5만 원 · 1시간", prize:5, h:1, m:0, prob:70, reward:"gift", offline:false, fee:false},
+        {id:"p4", emoji:"🎤", name:"오프라인 PT 필수", meta:"300만 원 · 20시간+이동", prize:300, h:20, m:0, prob:3, reward:"cash", offline:true, fee:false}
+      ],
+      notesGift:"상품권·포인트는 현금가 70%로 계산했습니다.",
+      notesOffline:"이동·발표 3시간을 소요 시간에 더했습니다.",
+      notesFee:"참가비 {fee}를 1건당 비용으로 뺐습니다.",
+      notesNeedP:"등급 C(최저시급 1배)를 넘으려면 확률이 {p}% 이상이어야 합니다.",
+      notesNeedH:"지금 조건에서 최저시급 1배를 넘으려면 {h} 이하로 끝내야 합니다.",
+      notesNeg:"참가비가 기대 수익보다 큽니다. 낼수록 손해입니다.",
+      notesNoPrize:"상금이 0원이면 확률이 100%여도 벌이가 0원입니다.",
+      cPASS2:"사실상 무료 봉사입니다. 상금을 {needPrize} 이상으로 올리거나 시간을 {needH} 이하로 줄여야 최저시급을 넘습니다.",
+      cS:"지금 바로 접수하세요. 기대 시급 {hourly}원은 최저시급의 {ratio}배입니다.",
+      cA:"해볼 만합니다. {hours}만 쓰면 되니, 마감이 몰린 주에는 이것부터 처리하세요.",
+      cB:"알바보다 살짝 나은 정도입니다. 확률을 더 올릴 주제가 아니면, 10건 중 1건도 못 붙을 수 있습니다.",
+      cC:"최저시급 턱걸이입니다. 시간이 남아돌 때만, 정말 재미있을 때만 하세요.",
+      cPASS:"사실상 무료 봉사입니다. 확률을 {needP}% 이상으로 올리거나 시간을 {needH} 이하로 줄이지 않으면 패스하세요.",
+      cPASSneg:"참가비가 기대 수익보다 큽니다. 이 조건이면 낼수록 손해입니다.",
+      cPASS0:"상금이 0원이면 확률이 100%여도 벌이는 0원입니다. 상금부터 확인하세요.",
+      cPASSp:"확률이 {p}%뿐이라 기대 수익이 바닥입니다. 이 시간에 다른 일을 하는 게 훨씬 낫습니다.",
+      h0:"시간이 0분이라 1분으로 계산했습니다. 실제로 1분 안에 끝나는 일은 거의 없습니다.",
+      hrs:"{h}시간", min:"{m}분", hrsMin:"{h}시간 {m}분",
+      copyHeader:"[N-JOB 시급 판독기] {name}", copyCustom:"직접 입력",
+      copyLine1:"상금 {prize} · 확률 {prob}% · 소요 {time} · {reward}{offline}{fee}",
+      copyLine2:"→ 기대 시급 {hourly}원/시간 (최저시급의 {ratio}배) · 등급 {grade}",
+      copyLine3:"10건 도전 시 기대 수익 {rev} / 투입 {time}",
+      copyCash:"현금", copyGift:"상품권·포인트", copyOffline:" · 오프라인(+3시간)", copyFeeOn:" · 참가비 {fee}",
+      copyDone:"복사했어요!", copyFail:"복사가 안 되면 화면을 길게 눌러 선택하세요",
+      won:"원", man:"만 원",
+      perHourShort:"/시간", times:"배",
+      gradeWord:"등급"
+    },
+    en: {
+      brandTag:"N-Job ROI Judge",
+      eyebrow:"10-second check · no login",
+      heroTitle1:"Is this contest",
+      heroEm:"actually worth it?",
+      heroSub:"Enter the prize, your odds and the time it takes. We convert it into an expected hourly wage and compare it with <b>Korea's 2026 minimum wage of ₩10,030</b> — gift cards and offline pitches included.",
+      tag1:"vs. ₩10,030 minimum wage", tag2:"Gift cards at 70% value", tag3:"10-entry simulation",
+      formTitle:"Your terms", formHint:"Tap a preset for an instant result — then tweak any number.",
+      presetLabel:"One-tap presets",
+      prizeLabel:"Prize / payout",
+      timeLabel:"Time you will spend", hourUnit:"hr", minUnit:"min",
+      probLabel:"Chance of winning", probHint:"Your honest guess",
+      rewardLabel:"Reward type", cash:"Cash", gift:"Gift card / points",
+      offlineLabel:"Offline pitch or visit", offlineHint:"Adds 3 hours of travel and prep",
+      feeLabel:"Entry fee", feeHint:"Deducted per entry",
+      resultTitle:"Verdict", verdictLabel:"VERDICT",
+      hourlyLabel:"Expected hourly rate", perHour:"/ hour", vsMin:"vs. minimum wage",
+      bar1x:"1× (₩10,030)", bar8x:"8×",
+      legendS:"8× or more", legendA:"4× or more", legendB:"2× or more", legendC:"1× or more", legendP:"under 1×",
+      simTitle:"If you enter 10 of these", simRevenue:"Expected payout", simTime:"Time spent", simWins:"Expected wins",
+      calcLabel:"Expected value per entry",
+      copy:"Copy result", copied:"Copied!",
+      assumTitle:"How we calculate (nothing hidden)",
+      assum1:"Expected value = prize × win chance − entry fee. Gift cards and points count at 70% of cash value.",
+      assum2:"Expected hourly = expected value ÷ time spent. Offline pitches add 3 hours of travel and prep.",
+      assum3:"Compared with Korea's 2026 minimum wage of ₩10,030/hour. Taxes and material costs are not included.",
+      assum4:"The win chance is your own estimate, not a fact. One percentage point can move the grade two steps, so don't flatter yourself.",
+      footerLeft:"Made for the 2026 SEONBOM AI Expo · everything runs in your browser, no server",
+      footerRight:"Your inputs are never stored or sent anywhere",
+      viewResult:"Result",
+      grades:{
+        S:{title:"Apply right now", sub:"8× minimum wage or more — a no-brainer"},
+        A:{title:"Worth doing", sub:"Clearly better than minimum wage"},
+        B:{title:"Slightly better than a shift", sub:"With low odds, you may win 0 of 10"},
+        C:{title:"Barely minimum wage", sub:"Only if you have spare time"},
+        PASS:{title:"Skip it", sub:"At these terms it's unpaid volunteering"}
+      },
+      presets:[
+        {id:"p1", emoji:"✍️", name:"Slogan / naming", meta:"₩500K · 20 min", prize:50, h:0, m:20, prob:5, reward:"cash", offline:false, fee:false},
+        {id:"p2", emoji:"🎨", name:"AI webtoon / poster", meta:"₩2M · 3 hours", prize:200, h:3, m:0, prob:2, reward:"cash", offline:false, fee:false},
+        {id:"p3", emoji:"🛍️", name:"Product review campaign", meta:"₩50K · 1 hour", prize:5, h:1, m:0, prob:70, reward:"gift", offline:false, fee:false},
+        {id:"p4", emoji:"🎤", name:"Offline pitch required", meta:"₩3M · 20 hours + travel", prize:300, h:20, m:0, prob:3, reward:"cash", offline:true, fee:false}
+      ],
+      notesGift:"Gift cards and points counted at 70% of cash value.",
+      notesOffline:"Added 3 hours of travel and prep to the time spent.",
+      notesFee:"Entry fee {fee} deducted per entry.",
+      notesNeedP:"To reach grade C (1× minimum wage), your chance must be at least {p}%.",
+      notesNeedH:"To beat minimum wage at these terms, you must finish within {h}.",
+      notesNeg:"The entry fee is larger than the expected payout. Every entry loses money.",
+      notesNoPrize:"With a ₩0 prize, even a 100% chance pays nothing.",
+      cPASS2:"This is unpaid volunteering. You would need a prize of at least {needPrize}, or finish within {needH}, to beat minimum wage.",
+      cS:"Apply right now. An expected {hourly} per hour is {ratio}× the minimum wage.",
+      cA:"Worth doing. It only costs you {hours}, so start with this in a deadline-crunch week.",
+      cB:"A bit better than an hourly shift. Without better odds, you may win 0 out of 10.",
+      cC:"Barely minimum wage. Only when you have time to burn — or genuinely enjoy it.",
+      cPASS:"This is unpaid volunteering. Unless you raise your odds above {needP}% or cut the time under {needH}, skip it.",
+      cPASSneg:"The entry fee exceeds the expected payout. At these terms, every entry loses money.",
+      cPASS0:"With a ₩0 prize, even a 100% chance pays nothing. Check the prize first.",
+      cPASSp:"With only a {p}% chance the expected payout is near zero. Your time is better spent elsewhere.",
+      h0:"Time was 0 minutes, so we used 1 minute. Almost nothing real takes 1 minute.",
+      hrs:"{h} hr", min:"{m} min", hrsMin:"{h} hr {m} min",
+      copyHeader:"[N-JOB ROI Judge] {name}", copyCustom:"Custom entry",
+      copyLine1:"Prize {prize} · odds {prob}% · time {time} · {reward}{offline}{fee}",
+      copyLine2:"→ Expected hourly {hourly}/hour ({ratio}× minimum wage) · grade {grade}",
+      copyLine3:"10 entries → expected payout {rev} / time spent {time}",
+      copyCash:"Cash", copyGift:"Gift card / points", copyOffline:" · offline (+3 hr)", copyFeeOn:" · fee {fee}",
+      copyDone:"Copied!", copyFail:"If copying fails, press and hold to select the text",
+      won:"KRW", man:"×10,000",
+      perHourShort:"/hr", times:"×",
+      gradeWord:"Grade"
+    }
+  };
+
+  var lang = localStorage.getItem(STORE_LANG) === "en" ? "en" : "ko";
+  var L = I18N[lang];
+  var activePreset = "p1";
+
+  function $(id){ return document.getElementById(id); }
+  function t(k){ return L[k]; }
+  function num(n){ return Math.round(n).toLocaleString(lang === "en" ? "en-US" : "ko-KR"); }
+  function money(n){
+    var neg = n < 0;
+    var v = Math.abs(Math.round(n));
+    var s = lang === "en" ? "₩" + v.toLocaleString("en-US") : v.toLocaleString("ko-KR") + "원";
+    return (neg ? "-" : "") + s;
+  }
+  function oneDec(n){
+    if (!isFinite(n)) return "—";
+    var v = Math.round(n * 10) / 10;
+    if (v > 0 && v < 0.1) return "<0.1";
+    return v.toLocaleString(lang === "en" ? "en-US" : "ko-KR", {maximumFractionDigits:1, minimumFractionDigits: (v % 1 === 0 ? 0 : 1)});
+  }
+  function hoursText(h){
+    var totalMin = Math.round(h * 60);
+    var hh = Math.floor(totalMin / 60), mm = totalMin % 60;
+    if (hh > 0 && mm > 0) return t("hrsMin").replace("{h}", hh).replace("{m}", mm);
+    if (hh > 0) return t("hrs").replace("{h}", hh);
+    return t("min").replace("{m}", mm);
+  }
+  function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+  function parseNum(v){
+    var n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.]/g, ""));
+    return isFinite(n) ? n : 0;
+  }
+  function fmtNum(n){
+    if (!n) return "";
+    var loc = lang === "en" ? "en-US" : "ko-KR";
+    return Number(n).toLocaleString(loc, {maximumFractionDigits: 2});
+  }
+
+  /* ---------- render static text ---------- */
+  function renderStatic(){
+    document.documentElement.lang = lang;
+    document.documentElement.setAttribute("data-lang", lang);
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++){
+      var k = nodes[i].getAttribute("data-i18n");
+      var v = t(k);
+      if (typeof v === "string") nodes[i].innerHTML = v;
+    }
+    document.querySelectorAll("[data-lang-btn]").forEach(function(b){
+      var on = b.getAttribute("data-lang-btn") === lang;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $("hourlyValue").parentElement.querySelector(".unit").textContent = t("perHour");
+    $("bar1x").textContent = t("bar1x");
+    $("bar8x").textContent = t("bar8x");
+    $("lgS").textContent = t("legendS");
+    $("lgA").textContent = t("legendA");
+    $("lgB").textContent = t("legendB");
+    $("lgC").textContent = t("legendC");
+    $("lgP").textContent = t("legendP");
+    $("copyLabel").textContent = t("copy");
+  }
+
+  /* ---------- state ---------- */
+  var state = {
+    amount: 50,
+    unit: "man",
+    hours: 0,
+    minutes: 20,
+    prob: 5,
+    reward: "cash",
+    offline: false,
+    feeOn: false,
+    fee: 20000
+  };
+
+  /* ---------- presets ---------- */
+  function renderPresets(){
+    var host = $("presets");
+    host.innerHTML = "";
+    t("presets").forEach(function(p){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "preset";
+      b.setAttribute("data-preset", p.id);
+      b.setAttribute("aria-pressed", p.id === activePreset ? "true" : "false");
+      b.innerHTML = '<span class="p-emoji" aria-hidden="true"></span><span class="p-name"></span><span class="p-meta"></span>';
+      b.querySelector(".p-emoji").textContent = p.emoji;
+      b.querySelector(".p-name").textContent = p.name;
+      b.querySelector(".p-meta").textContent = p.meta;
+      b.addEventListener("click", function(){ applyPreset(p.id); });
+      host.appendChild(b);
+    });
+  }
+
+  function applyPreset(id){
+    var p = null;
+    t("presets").forEach(function(x){ if (x.id === id) p = x; });
+    if (!p) return;
+    activePreset = id;
+    state.amount = p.prize; state.unit = "man";
+    state.hours = p.h; state.minutes = p.m;
+    state.prob = p.prob; state.reward = p.reward;
+    state.offline = p.offline; state.feeOn = p.fee; state.fee = 20000;
+    $("prize").value = p.prize;
+    $("fee").value = fmtNum(state.fee);
+    $("hours").value = p.h;
+    $("minutes").value = p.m;
+    $("prob").value = p.prob;
+    $("probRange").value = p.prob;
+    setUnit("man");
+    setReward(p.reward);
+    setSwitch("offline", p.offline);
+    setSwitch("fee", p.fee);
+    document.querySelectorAll(".preset").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-preset") === id ? "true" : "false");
+    });
+    update();
+  }
+
+  /* ---------- controls ---------- */
+  function setUnit(u){
+    state.unit = u;
+    document.querySelectorAll("[data-unit]").forEach(function(b){
+      var on = b.getAttribute("data-unit") === u;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function setReward(r){
+    state.reward = r;
+    document.querySelectorAll("[data-reward]").forEach(function(b){
+      var on = b.getAttribute("data-reward") === r;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function setSwitch(which, on){
+    if (which === "offline"){
+      state.offline = on;
+      $("offlineSwitch").setAttribute("aria-checked", on ? "true" : "false");
+      $("offlineRow").classList.toggle("on", on);
+    } else {
+      state.feeOn = on;
+      $("feeSwitch").setAttribute("aria-checked", on ? "true" : "false");
+      $("feeRow").classList.toggle("on", on);
+      $("feeBox").classList.toggle("show", on);
+    }
+  }
+
+  function syncRange(){
+    var pct = clamp(state.prob, 0, 100);
+    $("probRange").style.setProperty("--pct", pct + "%");
+    $("probRange").value = pct;
+  }
+
+  /* ---------- computation ---------- */
+  function compute(){
+    var prize = Math.max(0, state.amount * (state.unit === "man" ? 10000 : 1));
+    var hours = Math.max(0, state.hours) + Math.max(0, state.minutes) / 60;
+    var zeroTime = hours <= 0;
+    if (zeroTime) hours = 1/60;
+    var travel = state.offline ? OFFLINE_HOURS : 0;
+    var totalHours = hours + travel;
+    var prob = clamp(state.prob, 0, 100);
+    var factor = state.reward === "cash" ? 1 : GIFT_FACTOR;
+    var fee = state.feeOn ? Math.max(0, state.fee) : 0;
+    var gross = prize * factor * (prob / 100);
+    var ev = gross - fee;
+    var hourly = ev / totalHours;
+    var ratio = hourly / MIN_WAGE;
+    var grade = ratio >= 8 ? "S" : ratio >= 4 ? "A" : ratio >= 2 ? "B" : ratio >= 1 ? "C" : "PASS";
+    return {prize:prize, hours:hours, travel:travel, totalHours:totalHours, prob:prob, factor:factor,
+            fee:fee, gross:gross, ev:ev, hourly:hourly, ratio:ratio, grade:grade, zeroTime:zeroTime};
+  }
+
+  function commentFor(r){
+    if (r.ev < 0) return t("cPASSneg");
+    if (r.prize <= 0) return t("cPASS0");
+    if (r.grade === "PASS"){
+      var needP = (MIN_WAGE * r.totalHours + r.fee) / (r.prize * r.factor) * 100;
+      var maxH = r.ev / MIN_WAGE;
+      if (needP <= 100){
+        return t("cPASS").replace("{needP}", oneDec(Math.ceil(needP))).replace("{needH}", hoursText(maxH));
+      }
+      var needPrize = (MIN_WAGE * r.totalHours + r.fee) / (r.factor * (r.prob / 100));
+      return t("cPASS2").replace("{needPrize}", money(needPrize)).replace("{needH}", hoursText(maxH));
+    }
+    var key = "c" + r.grade;
+    return t(key).replace("{hourly}", num(r.hourly))
+                 .replace("{ratio}", oneDec(r.ratio))
+                 .replace("{hours}", hoursText(r.totalHours));
+  }
+
+  function notesFor(r){
+    var out = [];
+    if (r.zeroTime) out.push(t("h0"));
+    if (r.fee > 0) out.push(t("notesFee").replace("{fee}", money(r.fee)));
+    if (state.reward !== "cash") out.push(t("notesGift"));
+    if (r.travel > 0) out.push(t("notesOffline"));
+    if (r.grade === "PASS" && r.ev >= 0 && r.prize > 0){
+      var needP = (MIN_WAGE * r.totalHours + r.fee) / (r.prize * r.factor) * 100;
+      if (needP <= 100 && needP - r.prob >= 0.5){
+        out.push(t("notesNeedP").replace("{p}", oneDec(Math.ceil(needP))));
+      } else if (r.ev / MIN_WAGE < r.totalHours){
+        out.push(t("notesNeedH").replace("{h}", hoursText(r.ev / MIN_WAGE)));
+      }
+    }
+    if (r.ev >= 0 && r.prize > 0 && r.grade !== "PASS" && r.prob > 0){
+      /* nothing extra */
+    }
+    if (r.prize <= 0) out.push(t("notesNoPrize"));
+    return out.slice(0, 4);
+  }
+
+  /* ---------- render ---------- */
+  function update(){
+    syncRange();
+    var r = compute();
+    var g = t("grades")[r.grade];
+
+    /* badge */
+    var badge = $("badge");
+    badge.className = "badge grade-" + r.grade;
+    $("gradeLetter").textContent = r.grade;
+    $("gradeTitle").textContent = g.title;
+    $("gradeSub").textContent = g.sub;
+
+    /* hourly */
+    $("hourlyValue").textContent = money(r.hourly);
+    $("ratioPill").textContent = oneDec(r.ratio) + t("times");
+    var pct = clamp(r.ratio / 8, 0, 1) * 100;
+    $("barFill").style.width = (r.ratio > 0 ? Math.max(pct, 1.5) : 0) + "%";
+    $("hourlyValue").style.color = r.grade === "PASS" ? "#B0453F" : r.grade === "C" ? "#9A6B12" : "var(--ink)";
+
+    /* simulation */
+    $("simRevenue").textContent = money(r.ev * 10);
+    $("simTime").textContent = hoursText(r.totalHours * 10);
+    var wins = (r.prob / 100) * 10;
+    $("simWins").textContent = oneDec(wins) + (lang === "ko" ? "건" : "");
+
+    /* comment + notes */
+    $("calcLine").innerHTML = '<span class="k"></span>';
+    $("calcLine").querySelector('.k').textContent = t("calcLabel");
+    $("calcLine").appendChild(document.createTextNode(
+      money(r.prize) + (state.reward !== "cash" ? " × 70%" : "") + " × " + oneDec(r.prob) + "%" +
+      (r.fee > 0 ? " − " + money(r.fee) : "") +
+      " = " + money(r.ev)
+    ));
+    $("comment").textContent = commentFor(r);
+    var notes = notesFor(r);
+    var ul = $("notes");
+    ul.innerHTML = "";
+    notes.forEach(function(n){
+      var li = document.createElement("li");
+      li.textContent = n;
+      ul.appendChild(li);
+    });
+    ul.style.display = notes.length ? "flex" : "none";
+
+    /* mini bar */
+    $("miniGrade").textContent = r.grade;
+    $("miniGrade").style.setProperty("--g1", r.grade === "PASS" ? "#8A97AB" : r.grade === "C" ? "#F5A623" : r.grade === "B" ? "#3E9BF5" : r.grade === "A" ? "#12C2A0" : "#1D6BFF");
+    $("miniHourly").textContent = money(r.hourly) + t("perHourShort");
+    $("miniSub").textContent = t("vsMin") + " " + oneDec(r.ratio) + t("times");
+
+    lastResult = r;
+    return r;
+  }
+
+  var lastResult = null;
+
+  /* ---------- copy ---------- */
+  function presetName(){
+    var found = t("copyCustom");
+    t("presets").forEach(function(p){ if (p.id === activePreset) found = p.name; });
+    return found;
+  }
+
+  function copyText(){
+    var r = lastResult || compute();
+    var reward = state.reward === "cash" ? t("copyCash") : t("copyGift");
+    var extra = "";
+    if (state.offline) extra += t("copyOffline");
+    if (state.feeOn) extra += t("copyFeeOn").replace("{fee}", money(state.fee));
+    var line1 = t("copyLine1").replace("{prize}", money(r.prize))
+                     .replace("{prob}", oneDec(r.prob))
+                     .replace("{time}", hoursText(r.totalHours))
+                     .replace("{reward}", reward)
+                     .replace("{offline}", "")
+                     .replace("{fee}", "");
+    var lines = [
+      t("copyHeader").replace("{name}", presetName()),
+      line1 + extra,
+      t("copyLine2").replace("{hourly}", num(r.hourly)).replace("{ratio}", oneDec(r.ratio)).replace("{grade}", r.grade),
+      t("copyLine3").replace("{rev}", money(r.ev * 10)).replace("{time}", hoursText(r.totalHours * 10)),
+      "“" + $("comment").textContent + "”"
+    ];
+    return lines.join("\n");
+  }
+
+  function doCopy(){
+    var text = copyText();
+    var done = function(){
+      var btn = $("copyBtn");
+      btn.classList.add("copied");
+      $("copyLabel").textContent = t("copyDone");
+      setTimeout(function(){
+        btn.classList.remove("copied");
+        $("copyLabel").textContent = t("copy");
+      }, 1900);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, cb){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); cb(); } catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- events ---------- */
+  function bind(){
+    $("prize").addEventListener("input", function(){
+      state.amount = Math.max(0, parseNum(this.value));
+      activePreset = "";
+      document.querySelectorAll(".preset").forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+      update();
+    });
+    $("prize").addEventListener("blur", function(){
+      this.value = fmtNum(state.amount);
+    });
+    document.querySelectorAll("[data-unit]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var u = b.getAttribute("data-unit");
+        if (u === state.unit) return;
+        var v = parseNum($("prize").value);
+        var converted = u === "won" ? v * 10000 : v / 10000;
+        setUnit(u);
+        converted = Math.round(converted * 100) / 100;
+        $("prize").value = fmtNum(converted);
+        state.amount = converted;
+        update();
+      });
+    });
+    $("hours").addEventListener("input", function(){
+      state.hours = Math.max(0, parseInt(this.value, 10) || 0);
+      update();
+    });
+    $("minutes").addEventListener("input", function(){
+      state.minutes = clamp(parseInt(this.value, 10) || 0, 0, 59);
+      update();
+    });
+    $("probRange").addEventListener("input", function(){
+      state.prob = clamp(parseInt(this.value, 10) || 0, 0, 100);
+      $("prob").value = state.prob;
+      update();
+    });
+    $("prob").addEventListener("input", function(){
+      var v = clamp(parseInt(this.value, 10) || 0, 0, 100);
+      state.prob = v;
+      update();
+    });
+    $("prob").addEventListener("blur", function(){
+      this.value = state.prob;
+    });
+    document.querySelectorAll("[data-reward]").forEach(function(b){
+      b.addEventListener("click", function(){ setReward(b.getAttribute("data-reward")); update(); });
+    });
+    $("offlineSwitch").addEventListener("click", function(){
+      setSwitch("offline", !state.offline);
+      update();
+    });
+    $("feeSwitch").addEventListener("click", function(){
+      setSwitch("fee", !state.feeOn);
+      update();
+    });
+    $("fee").addEventListener("input", function(){
+      state.fee = Math.max(0, Math.round(parseNum(this.value)));
+      update();
+    });
+    $("fee").addEventListener("blur", function(){
+      this.value = fmtNum(state.fee);
+    });
+    $("copyBtn").addEventListener("click", doCopy);
+    $("miniBar").addEventListener("click", function(){
+      $("result").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+    document.querySelectorAll("[data-lang-btn]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var next = b.getAttribute("data-lang-btn");
+        if (next === lang) return;
+        lang = next;
+        L = I18N[lang];
+        localStorage.setItem(STORE_LANG, lang);
+        renderStatic();
+        renderPresets();
+        document.querySelectorAll(".preset").forEach(function(el){
+          el.setAttribute("aria-pressed", el.getAttribute("data-preset") === activePreset ? "true" : "false");
+        });
+        update();
+      });
+    });
+    window.addEventListener("scroll", function(){
+      var res = $("result");
+      var rect = res.getBoundingClientRect();
+      var show = rect.bottom < 0 || rect.top > window.innerHeight;
+      $("miniBar").classList.toggle("show", show);
+    }, {passive:true});
+  }
+
+  /* ---------- init ---------- */
+  renderStatic();
+  renderPresets();
+  applyPreset("p1");
+  bind();
+  update();
+  if (window.matchMedia("(min-width: 961px)").matches) $("miniBar").classList.remove("show");
+})();
+</script>
+</body>
+</html>
