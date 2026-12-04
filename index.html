@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>공모전·부업 시급 판독기 | N-JOB ROI Judge</title>
-<meta name="description" content="상금과 확률, 소요 시간을 넣으면 2026 최저시급(10,030원)과 비교해 실제 기대 시급과 등급(S/A/B/C/PASS)을 10초 만에 판정합니다. 로그인 없이 무료.">
+<meta name="description" content="상금과 확률, 소요 시간을 넣으면 2026 최저시급(10,320원)과 비교해 실제 기대 시급과 등급(S/A/B/C/PASS)을 10초 만에 판정합니다. 로그인 없이 무료.">
 <meta property="og:title" content="공모전·부업 시급 판독기 (N-Job ROI Judge)">
 <meta property="og:description" content="이 공모전, 진짜 돈이 될까? 상금·확률·시간을 넣으면 기대 시급과 S/A/B/C/PASS 등급으로 직설 판정.">
 <meta property="og:type" content="website">
@@ -294,9 +294,9 @@
   <section class="hero">
     <p class="eyebrow"><i aria-hidden="true"></i><span data-i18n="eyebrow">10초 판독 · 로그인 없이 무료</span></p>
     <h1><span data-i18n="heroTitle1">이 공모전, 진짜</span> <em data-i18n="heroEm">돈이 될까?</em></h1>
-    <p data-i18n="heroSub">상금과 확률, 쏟을 시간을 넣으면 <b>2026 최저시급 10,030원</b>과 비교해 실제 기대 시급과 등급을 바로 판정합니다. 상품권·오프라인 발표까지 계산에 넣습니다.</p>
+    <p data-i18n="heroSub">상금과 확률, 쏟을 시간을 넣으면 <b>2026 최저시급 10,320원</b>과 비교해 실제 기대 시급과 등급을 바로 판정합니다. 상품권·오프라인 발표까지 계산에 넣습니다.</p>
     <div class="tags">
-      <span class="tag" data-i18n="tag1">최저시급 10,030원 기준</span>
+      <span class="tag" data-i18n="tag1">최저시급 10,320원 기준</span>
       <span class="tag" data-i18n="tag2">상품권은 현금가 70%</span>
       <span class="tag" data-i18n="tag3">10건 도전 시뮬레이션</span>
     </div>
@@ -412,7 +412,7 @@
           <span class="barFill" id="barFill"></span>
           <span class="barMark" aria-hidden="true"></span>
         </div>
-        <div class="barScale"><span class="hide-xs">0</span><span id="bar1x">1배 (10,030원)</span><span id="bar8x">8배</span></div>
+        <div class="barScale"><span class="hide-xs">0</span><span id="bar1x">1배 (10,320원)</span><span id="bar8x">8배</span></div>
         <span id="barDesc" hidden></span>
       </div>
 
@@ -446,7 +446,7 @@
     <ul>
       <li data-i18n="assum1">기대 수익 = 상금 × 수상 확률 − 참가비. 상품권·포인트는 현금가 70%로 환산합니다.</li>
       <li data-i18n="assum2">기대 시급 = 기대 수익 ÷ 소요 시간. 오프라인 발표·방문은 이동·준비 3시간을 더합니다.</li>
-      <li data-i18n="assum3">2026년 최저시급 10,030원(월 209시간 기준)과 비교합니다. 세금·작업비(재료비·프로그램 구독)는 넣지 않았습니다.</li>
+      <li data-i18n="assum3">2026년 최저시급 10,320원(월 209시간 기준)과 비교합니다. 세금·작업비(재료비·프로그램 구독)는 넣지 않았습니다.</li>
       <li data-i18n="assum4">확률은 정답이 아니라 본인이 느끼는 체감값입니다. 1%만 바꿔도 등급이 두 단계씩 바뀌니, 낙관은 금물입니다.</li>
     </ul>
   </section>
@@ -467,7 +467,7 @@
 (function(){
   "use strict";
 
-  var MIN_WAGE = 10030;
+  var MIN_WAGE = 10320;
   var OFFLINE_HOURS = 3;
   var GIFT_FACTOR = 0.7;
   var STORE_LANG = "njr.lang";
@@ -478,8 +478,8 @@
       eyebrow:"10초 판독 · 로그인 없이 무료",
       heroTitle1:"이 공모전, 진짜",
       heroEm:"돈이 될까?",
-      heroSub:"상금과 확률, 쏟을 시간을 넣으면 <b>2026 최저시급 10,030원</b>과 비교해 실제 기대 시급과 등급을 바로 판정합니다. 상품권·오프라인 발표까지 계산에 넣습니다.",
-      tag1:"최저시급 10,030원 기준", tag2:"상품권은 현금가 70%", tag3:"10건 도전 시뮬레이션",
+      heroSub:"상금과 확률, 쏟을 시간을 넣으면 <b>2026 최저시급 10,320원</b>과 비교해 실제 기대 시급과 등급을 바로 판정합니다. 상품권·오프라인 발표까지 계산에 넣습니다.",
+      tag1:"최저시급 10,320원 기준", tag2:"상품권은 현금가 70%", tag3:"10건 도전 시뮬레이션",
       formTitle:"조건 입력", formHint:"프리셋을 누르면 바로 결과가 나옵니다. 숫자는 직접 고쳐도 됩니다.",
       presetLabel:"원클릭 프리셋",
       prizeLabel:"상금 / 수익",
@@ -490,7 +490,7 @@
       feeLabel:"참가비", feeHint:"있으면 1건당 비용으로 뺍니다",
       resultTitle:"판정 결과", verdictLabel:"VERDICT",
       hourlyLabel:"실제 기대 시급", perHour:"/ 시간", vsMin:"최저시급 대비",
-      bar1x:"1배 (10,030원)", bar8x:"8배",
+      bar1x:"1배 (10,320원)", bar8x:"8배",
       legendS:"8배 이상", legendA:"4배 이상", legendB:"2배 이상", legendC:"1배 이상", legendP:"1배 미만",
       simTitle:"이 조건으로 10건 도전하면", simRevenue:"기대 수익", simTime:"투입 시간", simWins:"기대 수상",
       calcLabel:"1건 기대 수익 계산",
@@ -498,7 +498,7 @@
       assumTitle:"계산 가정 (숨기지 않고 다 보여드립니다)",
       assum1:"기대 수익 = 상금 × 수상 확률 − 참가비. 상품권·포인트는 현금가 70%로 환산합니다.",
       assum2:"기대 시급 = 기대 수익 ÷ 소요 시간. 오프라인 발표·방문은 이동·준비 3시간을 더합니다.",
-      assum3:"2026년 최저시급 10,030원(월 209시간 기준)과 비교합니다. 세금·작업비(재료비·프로그램 구독)는 넣지 않았습니다.",
+      assum3:"2026년 최저시급 10,320원(월 209시간 기준)과 비교합니다. 세금·작업비(재료비·프로그램 구독)는 넣지 않았습니다.",
       assum4:"확률은 정답이 아니라 본인이 느끼는 체감값입니다. 1%만 바꿔도 등급이 두 단계씩 바뀌니, 낙관은 금물입니다.",
       footerLeft:"선봄 AI 박람회 2026 출품작 · 서버 없이 브라우저에서만 계산합니다",
       footerRight:"입력값은 어디에도 저장·전송되지 않습니다",
@@ -549,8 +549,8 @@
       eyebrow:"10-second check · no login",
       heroTitle1:"Is this contest",
       heroEm:"actually worth it?",
-      heroSub:"Enter the prize, your odds and the time it takes. We convert it into an expected hourly wage and compare it with <b>Korea's 2026 minimum wage of ₩10,030</b> — gift cards and offline pitches included.",
-      tag1:"vs. ₩10,030 minimum wage", tag2:"Gift cards at 70% value", tag3:"10-entry simulation",
+      heroSub:"Enter the prize, your odds and the time it takes. We convert it into an expected hourly wage and compare it with <b>Korea's 2026 minimum wage of ₩10,320</b> — gift cards and offline pitches included.",
+      tag1:"vs. ₩10,320 minimum wage", tag2:"Gift cards at 70% value", tag3:"10-entry simulation",
       formTitle:"Your terms", formHint:"Tap a preset for an instant result — then tweak any number.",
       presetLabel:"One-tap presets",
       prizeLabel:"Prize / payout",
@@ -561,7 +561,7 @@
       feeLabel:"Entry fee", feeHint:"Deducted per entry",
       resultTitle:"Verdict", verdictLabel:"VERDICT",
       hourlyLabel:"Expected hourly rate", perHour:"/ hour", vsMin:"vs. minimum wage",
-      bar1x:"1× (₩10,030)", bar8x:"8×",
+      bar1x:"1× (₩10,320)", bar8x:"8×",
       legendS:"8× or more", legendA:"4× or more", legendB:"2× or more", legendC:"1× or more", legendP:"under 1×",
       simTitle:"If you enter 10 of these", simRevenue:"Expected payout", simTime:"Time spent", simWins:"Expected wins",
       calcLabel:"Expected value per entry",
@@ -569,7 +569,7 @@
       assumTitle:"How we calculate (nothing hidden)",
       assum1:"Expected value = prize × win chance − entry fee. Gift cards and points count at 70% of cash value.",
       assum2:"Expected hourly = expected value ÷ time spent. Offline pitches add 3 hours of travel and prep.",
-      assum3:"Compared with Korea's 2026 minimum wage of ₩10,030/hour. Taxes and material costs are not included.",
+      assum3:"Compared with Korea's 2026 minimum wage of ₩10,320/hour. Taxes and material costs are not included.",
       assum4:"The win chance is your own estimate, not a fact. One percentage point can move the grade two steps, so don't flatter yourself.",
       footerLeft:"Made for the 2026 SEONBOM AI Expo · everything runs in your browser, no server",
       footerRight:"Your inputs are never stored or sent anywhere",
